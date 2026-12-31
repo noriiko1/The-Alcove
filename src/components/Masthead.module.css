@@ -1,0 +1,48 @@
+.masthead {
+  container-type: inline-size;
+}
+/* Michroma sets "THE ALCOVE" 9.01em wide, so 100cqi / 9.05 fills the line exactly. */
+.title {
+  font: 400 calc(100cqi / 9.05) / 0.86 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-bottom: 0.08em;
+}
+.title span {
+  background: var(--chrome-dark) 0 0 / 100% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.85));
+}
+.strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.375rem;
+  border-block: 1px solid var(--black);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+@media (max-width: 767px) {
+  /* Stacked: "ALCOVE" alone is 5.84em wide, so it can run far larger. */
+  .title {
+    padding-bottom: 0.05em;
+  }
+  .title span {
+    display: block;
+    font-size: calc(100cqi / 5.88);
+    line-height: 0.98;
+  }
+  .title span:first-child {
+    font-size: calc(100cqi / 12);
+  }
+  .wide {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .title span {
+    -webkit-text-fill-color: currentColor;
+  }
+}

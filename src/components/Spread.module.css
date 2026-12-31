@@ -1,0 +1,71 @@
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  max-width: var(--max);
+  min-height: calc(100svh - var(--header));
+  margin-inline: auto;
+}
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  padding: clamp(1.25rem, 2.6vw, 2.5rem) var(--gutter) 0;
+}
+.banner {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  padding: clamp(1.25rem, 2.6vw, 2.5rem) var(--gutter);
+}
+.spread:has(> .banner) {
+  grid-template-rows: auto 1fr;
+}
+.black {
+  --fold: rgb(201 209 218 / 0.2); /* dark paper catches light at the fold */
+  background: var(--black);
+  color: var(--ice);
+}
+.ice {
+  --fold: rgb(11 14 20 / 0.24);
+  --link: var(--cobalt);
+  background: var(--ice);
+}
+.cobalt {
+  --fold: rgb(5 8 31 / 0.5);
+  background: var(--cobalt);
+  color: #fff;
+}
+.metal {
+  --fold: rgb(11 14 20 / 0.34);
+  background: var(--metal);
+}
+.lime {
+  background: var(--lime);
+}
+/* The fold: each page darkens as it curves into the binding. */
+.page::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 2.75rem;
+  pointer-events: none;
+}
+.left::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--fold), transparent);
+}
+.right::after {
+  left: 0;
+  background: linear-gradient(90deg, var(--fold), transparent);
+}
+/* Below this, half a screen is too narrow for a headline: show single pages. */
+@media (max-width: 899px) {
+  .spread {
+    display: block;
+    min-height: 0;
+  }
+  .page::after {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+.handle {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius); /* set by the frame around it */
+  cursor: grab;
+  touch-action: pan-y; /* sideways drags are ours, vertical ones scroll the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.handle:active {
+  cursor: grabbing;
+}
+.handle:focus-visible {
+  outline-color: var(--lime);
+  outline-offset: -0.75rem;
+  box-shadow: none;
+}
+.hint {
+  position: absolute;
+  inset: auto 0 0.9rem;
+  color: var(--ice);
+  font: 400 0.75rem/1 var(--label);
+  text-align: center;
+  transition: opacity 250ms linear;
+}
+.hint[data-used="true"] {
+  opacity: 0;
+}

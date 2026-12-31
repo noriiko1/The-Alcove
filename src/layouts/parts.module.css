@@ -1,0 +1,109 @@
+.kicker {
+  width: fit-content;
+  padding: 0.15rem 0.6rem;
+  background: var(--kicker, var(--cobalt));
+  color: var(--kicker-text, #fff);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+/* Michroma letters average under 0.8em, so this always fits the longest word. */
+.title {
+  --size: min(100cqi / (var(--longest) * 0.8), 6.5rem);
+  font: 400 var(--size) / 1.04 var(--display);
+  letter-spacing: -0.02em;
+  padding-bottom: 0.16em; /* room for the tail of a p or g */
+}
+.chrome {
+  background: var(--chrome-dark) 0 0 / 100% 1.04em;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.art {
+  position: relative;
+  width: 100%;
+}
+/* The sticker, slapped over the corner of the frame. */
+.art > span {
+  position: absolute;
+  top: 0;
+  right: -0.5rem;
+  z-index: 1;
+}
+.missing {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.headline {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.summary {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.credit {
+  max-width: 52ch;
+  margin-top: 1rem;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-block: 0.6rem;
+  border-block: 1px solid currentColor;
+  font-weight: 600;
+}
+.links a {
+  color: var(--link, currentColor);
+  text-underline-offset: 0.25em;
+}
+.stack {
+  display: grid;
+  align-content: start;
+  gap: clamp(2rem, 7cqi, 3.25rem);
+  padding-block: 0.5rem 1rem;
+}
+.track {
+  flex: 1;
+}
+.next {
+  font-weight: 600;
+}
+.next a {
+  text-underline-offset: 0.25em;
+}
+@media (min-width: 900px) {
+  .oneLine {
+    --size: calc(100cqi / (var(--all) * 0.74));
+    white-space: nowrap;
+  }
+}
+/* With a long story opposite, the quote and specs travel down beside the reader. */
+@media (min-width: 900px) and (min-height: 700px) {
+  .pinned {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+@media (max-width: 899px) {
+  .art {
+    max-width: 34rem;
+  }
+  .art > span {
+    right: 0;
+  }
+}
+@media (forced-colors: active) {
+  .chrome {
+    -webkit-text-fill-color: currentColor;
+  }
+}

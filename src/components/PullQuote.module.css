@@ -1,0 +1,32 @@
+.quote {
+  position: relative;
+  padding-top: clamp(4.5rem, 17cqi, 7rem);
+}
+/* The opening mark is a drawn shape, so it is never read aloud as text. */
+.quote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(5rem, 19cqi, 8rem);
+  aspect-ratio: 10 / 7;
+  background: var(--mark, var(--lime));
+  clip-path: polygon(0 0, 42% 0, 42% 55%, 24% 100%, 6% 100%, 18% 55%, 0 55%, 0 0, 55% 0, 97% 0, 97% 55%, 79% 100%, 61% 100%, 73% 55%, 55% 55%, 55% 0);
+}
+.quote p {
+  font-size: clamp(1.625rem, 6.6cqi, 2.875rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.quote p > span {
+  font-stretch: 100%;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.quote figcaption {
+  margin-top: 1rem;
+  font-weight: 600;
+}

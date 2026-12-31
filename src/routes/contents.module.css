@@ -1,0 +1,128 @@
+/* Michroma sets "Contents" about 6.2em wide. */
+.title {
+  font: 400 min(100cqi / 6.35, 8rem) / 1 var(--display);
+  letter-spacing: -0.02em;
+  background: var(--chrome-light);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.list {
+  margin-top: 1.5rem;
+}
+.list li {
+  display: grid;
+  grid-template-columns: clamp(6.25rem, 27cqi, 11rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding-block: 1rem;
+  border-top: 1px solid var(--steel);
+}
+.number {
+  font: 400 clamp(3.5rem, 15cqi, 6.25rem) / 0.9 var(--display);
+  letter-spacing: -0.04em;
+}
+.list li[data-lead="true"] .number {
+  color: var(--lime);
+}
+.list h2 {
+  font: 400 clamp(1.125rem, 4cqi, 1.625rem) / 1.2 var(--display);
+}
+.list p {
+  margin-top: 0.3rem;
+  line-height: 1.4;
+}
+.list .tag {
+  width: fit-content;
+  margin-top: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  background: var(--lime);
+  color: var(--black);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.list a,
+.regulars a {
+  text-decoration: none;
+}
+.list a:hover,
+.regulars a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.regulars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  padding-block: 1.25rem 0.5rem;
+  border-top: 1px solid var(--steel);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.regulars li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.regulars .number {
+  font-size: 2.25rem;
+}
+.next {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding-block: 1.5rem;
+}
+/* A till receipt with a torn end: triangles cut out of the bottom edge by a mask. */
+.receipt {
+  --tooth: 0.7rem;
+  width: min(100%, 23rem);
+  padding: 2rem 1.75rem 3rem;
+  rotate: -3deg;
+  background: linear-gradient(180deg, #fff 0 60%, #e9eef3 82%, #fff);
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) + 0.5px) no-repeat,
+    linear-gradient(135deg, #000 50%, transparent 50%) bottom left / var(--tooth) var(--tooth) repeat-x;
+}
+/* The shadow sits outside the mask, or it would be cut off with the paper. */
+.next {
+  filter: drop-shadow(0 0.9rem 0.9rem rgb(11 14 20 / 0.35));
+}
+.receipt h2 {
+  font: 400 1.0625rem/1.3 var(--display);
+  text-align: center;
+}
+.receipt p,
+.receipt dl {
+  margin-top: 1rem;
+  line-height: 1.45;
+}
+.receipt .item {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--black);
+  font: 400 1.875rem/1.1 var(--display);
+}
+.receipt dl {
+  padding-block: 0.75rem;
+  border-block: 2px dashed var(--black);
+}
+.receipt dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.receipt dt {
+  font-weight: 700;
+}
+@media (forced-colors: active) {
+  .title {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@media (max-width: 899px) {
+  .receipt {
+    width: min(100%, 20rem);
+    rotate: -2deg;
+  }
+}

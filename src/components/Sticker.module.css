@@ -1,0 +1,24 @@
+.sticker {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 6.25rem;
+  aspect-ratio: 1;
+  color: var(--black);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  text-align: center;
+  rotate: -11deg;
+}
+.sticker svg {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 2px 2px rgb(11 14 20 / 0.35));
+}
+.sticker > span {
+  position: relative;
+  max-width: 4.25rem;
+}

@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "Michroma";
+  src: url("../assets/fonts/michroma.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo-var.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Silkscreen";
+  src: url("../assets/fonts/silkscreen.woff2") format("woff2");
+  font-display: swap;
+}

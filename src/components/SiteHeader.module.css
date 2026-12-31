@@ -1,0 +1,89 @@
+.header {
+  background: var(--black);
+  color: var(--ice);
+}
+.nav {
+  display: flex;
+  align-items: stretch;
+  gap: 1.75rem;
+  max-width: var(--max);
+  height: var(--header);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.nav ul {
+  display: flex;
+}
+.nav li {
+  display: flex;
+}
+.nav a,
+.missing {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.875rem;
+  text-decoration: none;
+}
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.nav a:focus-visible {
+  outline-color: var(--lime);
+  outline-offset: -4px;
+  box-shadow: none;
+}
+.nav .brand {
+  padding-inline: 0;
+  font-family: var(--display);
+  font-size: 0.8125rem;
+}
+.nav a[aria-current="page"]:not(.brand) {
+  box-shadow: inset 0 -3px 0 var(--lime);
+}
+.actions {
+  margin-left: auto;
+}
+.missing {
+  color: var(--silver);
+}
+.missing small {
+  font-size: 0.8125rem;
+}
+.nav .primary {
+  background: var(--lime);
+  color: var(--black);
+}
+
+@media (max-width: 767px) {
+  .nav {
+    justify-content: space-between;
+  }
+  .pages {
+    margin-right: -0.875rem;
+  }
+  .actions {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--steel);
+    background: var(--black);
+  }
+  .actions li {
+    flex: 1 1 0;
+    height: var(--dock);
+  }
+  .actions li + li {
+    border-left: 1px solid var(--graphite);
+  }
+  .actions a,
+  .actions .missing {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.25rem;
+  }
+}

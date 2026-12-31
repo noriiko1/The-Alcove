@@ -1,0 +1,22 @@
+.gate,
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+.gate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.canvas {
+  opacity: 0;
+  transition: opacity 400ms linear;
+  pointer-events: none;
+}
+/* R3F sets pointer-events: auto on its own wrappers. */
+.canvas * {
+  pointer-events: none !important;
+}
+.canvas[data-ready="true"] {
+  opacity: 1;
+}

@@ -1,0 +1,217 @@
+.cover {
+  overflow-x: clip;
+  background: var(--metal);
+}
+.sheet {
+  /* As large as fits on one screen: the masthead's height grows with the width. */
+  --art: min(44vw, 100svh - 9.6rem - min(9.7vw, 9.7rem), 44rem);
+  display: grid;
+  grid-template:
+    "mast mast mast" auto
+    "person art lines" 1fr
+    "lead art barcode" auto
+    / minmax(0, 1fr) minmax(0, var(--art)) minmax(0, 1fr);
+  gap: 1.25rem clamp(1.25rem, 2.6vw, 2.75rem);
+  max-width: var(--max);
+  min-height: calc(100svh - var(--header));
+  margin-inline: auto;
+  padding: 1.25rem var(--gutter) 1.5rem;
+}
+.masthead {
+  grid-area: mast;
+}
+.person {
+  grid-area: person;
+}
+.person h1 {
+  font-size: clamp(2.5rem, 4.3vw, 4.25rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+.role {
+  margin-top: 0.6rem;
+  font-size: clamp(1.25rem, 1.75vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.9rem;
+  font-weight: 600;
+}
+.actions a {
+  text-underline-offset: 0.25em;
+}
+.art {
+  grid-area: art;
+  align-self: center;
+  position: relative;
+  isolation: isolate;
+}
+/* Cobalt halftone spilling out from behind the alcove, like a cheap spot colour. */
+.art::before {
+  content: "";
+  position: absolute;
+  inset: 12% -8%;
+  z-index: -1;
+  background: radial-gradient(circle, var(--cobalt) 32%, transparent 36%) 0 0 / 7px 7px;
+  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+/* Printer's crosshairs, in the four gaps the round corners leave. */
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cross) 0 0 / 1.25rem 1.25rem no-repeat, var(--cross) 100% 0 / 1.25rem 1.25rem no-repeat,
+    var(--cross) 0 100% / 1.25rem 1.25rem no-repeat, var(--cross) 100% 100% / 1.25rem 1.25rem no-repeat;
+}
+.lead {
+  grid-area: lead;
+  align-self: end;
+  position: relative;
+}
+/* Stuck across the edge of the alcove. */
+.lead > span:first-child {
+  position: absolute;
+  top: -2.5rem;
+  right: -4.5rem;
+  z-index: 1;
+}
+.kicker {
+  width: fit-content;
+  padding: 0.1rem 0.5rem;
+  background: var(--cobalt);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.lead h2 {
+  -webkit-text-stroke: 0.018em currentColor;
+  margin-block: 0.5rem 0.5rem;
+  font: 400 clamp(1.5rem, 2.35vw, 2.375rem) / 1.12 var(--display);
+  text-wrap: balance;
+}
+.lines {
+  grid-area: lines;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  text-align: right;
+}
+.lines h2 {
+  -webkit-text-stroke: 0.018em currentColor;
+  margin-bottom: 0.3rem;
+  font: 400 clamp(1.0625rem, 1.45vw, 1.4375rem) / 1.2 var(--display);
+}
+.person p,
+.lead p,
+.lines p {
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.cover h2 a {
+  text-decoration: none;
+}
+.cover h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.next {
+  padding-top: 1rem;
+  border-top: 1px solid var(--black);
+}
+.barcode {
+  grid-area: barcode;
+  place-self: end;
+}
+
+/* Tablets: a portrait cover, with the art across the middle. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sheet {
+    grid-template:
+      "mast mast" auto
+      "person person" auto
+      "art art" auto
+      "lead lines" auto
+      "barcode lines" 1fr
+      / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+  .person {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .person h1 {
+    grid-column: 1 / -1;
+    font-size: 4rem;
+  }
+  .actions {
+    margin-top: 0;
+  }
+  .art {
+    justify-self: center;
+    width: min(100%, 31rem);
+  }
+  .lead {
+    align-self: start;
+  }
+  .lead > span:first-child {
+    top: -5.5rem;
+    right: auto;
+    left: 6.75rem;
+  }
+  .lines {
+    text-align: left;
+  }
+  .barcode {
+    place-self: end start;
+  }
+}
+
+@media (max-width: 767px) {
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    min-height: 0;
+    padding-top: 0.75rem;
+  }
+  .person h1 {
+    font-size: 2.375rem;
+  }
+  .art {
+    align-self: stretch;
+  }
+  /* The docked bar already carries these three links on phones. */
+  .actions {
+    display: none;
+  }
+  .lead {
+    padding-right: 6rem;
+  }
+  .lead > span:first-child {
+    top: -3.25rem;
+    right: -0.25rem;
+  }
+  .lead h2 {
+    font-size: 1.75rem;
+  }
+  .lines {
+    text-align: left;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--black);
+  }
+  .lines h2 {
+    font-size: 1.25rem;
+  }
+  .barcode {
+    align-self: flex-start;
+  }
+}

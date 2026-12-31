@@ -1,0 +1,15 @@
+.prose {
+  max-width: 65ch;
+}
+.prose h2 {
+  margin-bottom: 0.75rem;
+  font: 400 1.375rem/1.25 var(--display);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.prose p {
+  text-wrap: pretty;
+}
+.prose p + p {
+  margin-top: 1em;
+}
