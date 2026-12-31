@@ -11,7 +11,7 @@ export function Masthead() {
       <p className={styles.strip}>
         <span>Issue {site.issue}</span>
         <span>{site.date}</span>
-        <span className={styles.wide}>The portfolio of {site.owner}</span>
+        <span className={styles.wide}>Peek into {site.firstName}</span>
       </p>
     </div>
   );

@@ -13,8 +13,8 @@ import styles from "./cover.module.css";
 
 export function meta() {
   return pageMeta({
-    title: `${site.owner}, ${site.role} | ${site.title}`,
-    description: `The portfolio of ${site.owner}, ${site.role}, laid out as a tech magazine.`,
+    title: `${site.owner}, ${site.jobTitle} | ${site.title}`,
+    description: `The portfolio of ${site.owner}, ${site.jobTitle}, laid out as a tech magazine.`,
     path: "/",
     card: "cover",
   });
@@ -33,7 +33,7 @@ export default function Cover() {
         </div>
 
         <section className={styles.person} aria-label="Who this is">
-          <h1>{site.owner}</h1>
+          <h1>{site.firstName}</h1>
           <p className={styles.role}>{site.role}</p>
           <p className={styles.actions}>
             <FillLink label="Resume" link={site.resume} />

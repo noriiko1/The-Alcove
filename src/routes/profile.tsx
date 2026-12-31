@@ -11,7 +11,7 @@ import styles from "./profile.module.css";
 export function meta() {
   return pageMeta({
     title: `Profile: ${site.owner} | ${site.title}`,
-    description: `A short Q&A with ${site.owner}, ${site.role}, and the skills behind each project.`,
+    description: `A short Q&A with ${site.owner}, ${site.jobTitle}, and the skills behind each project.`,
     path: "/profile",
     card: "profile",
   });

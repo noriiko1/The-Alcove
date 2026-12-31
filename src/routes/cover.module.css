@@ -35,6 +35,7 @@
   font-size: clamp(1.25rem, 1.75vw, 1.625rem);
   font-weight: 600;
   line-height: 1.2;
+  text-wrap: balance;
 }
 .actions {
   display: flex;

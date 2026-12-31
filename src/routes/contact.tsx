@@ -12,7 +12,7 @@ import styles from "./contact.module.css";
 export function meta() {
   return pageMeta({
     title: `Contact ${site.owner} | ${site.title}`,
-    description: `Email, GitHub and resume for ${site.owner}, ${site.role}.`,
+    description: `Email, GitHub and resume for ${site.owner}, ${site.jobTitle}.`,
     path: "/contact",
     card: "contact",
   });
