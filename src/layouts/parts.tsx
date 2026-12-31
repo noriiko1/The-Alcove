@@ -54,9 +54,13 @@ export function LeadArt({ feature, empty }: LayoutProps & { empty: "deep" | "sha
   );
 }
 
-export function MoreShots({ feature }: LayoutProps) {
+/** Every screenshot after the lead. `half` splits them between two facing columns. */
+export function MoreShots({ feature, half }: LayoutProps & { half?: "first" | "second" }) {
   if (isTodo(feature.screenshots)) return null;
-  return feature.screenshots.slice(1).map((shot) => <ScreenshotFigure key={shot.src} shot={shot} />);
+  const rest = feature.screenshots.slice(1);
+  const middle = Math.ceil(rest.length / 2);
+  const shots = half === "first" ? rest.slice(0, middle) : half === "second" ? rest.slice(middle) : rest;
+  return shots.map((shot) => <ScreenshotFigure key={shot.src} shot={shot} />);
 }
 
 export function Intro({ feature }: LayoutProps) {

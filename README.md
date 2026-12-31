@@ -111,7 +111,7 @@ Lighthouse ran against a local production build, and scores vary between runs. T
 - An article's main screenshot starts as a blood-red halftone print and develops into the sharp image once, in 0.7 seconds, when it scrolls into view.
 - It is plain WebGL in a file of about 2 KB, so articles never load Three.js.
 - One rule covers the awkward cases: a picture someone has already seen never turns back into dots. If the effect is late or unavailable, the normal image shows.
-- Movie Ticket Booking Webapp is the first article with a real screenshot, so it is the place to see the effect: open it from the contents page.
+- To see the effect, open an article with screenshots from the contents page.
 
 **Crown**
 - Each spike tip has a glint that flashes as it turns toward the light.
@@ -173,7 +173,8 @@ Not tested yet: a physical phone, Safari, Firefox, and a real Vercel deployment.
 
 ## Content still needed
 
-- Article text, pull quotes and screenshots for all three projects. Use compressed WebP for screenshots.
+- Article text and pull quotes for all three projects
+- Whiteboard screenshots, as compressed WebP
 - Four profile answers
 
 ## Where things live

@@ -40,12 +40,13 @@ export function Versus({ feature }: LayoutProps) {
         left={
           <Stack>
             <Decision feature={feature} />
-            <MoreShots feature={feature} />
+            <MoreShots feature={feature} half="first" />
           </Stack>
         }
         right={
           <Stack>
             <Result feature={feature} />
+            <MoreShots feature={feature} half="second" />
             <SpecSidebar specs={feature.specs} />
             <NextUp feature={feature} />
           </Stack>
