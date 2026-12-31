@@ -73,16 +73,19 @@
   place-items: center;
   padding-block: 1.5rem;
 }
-/* A till receipt with a torn end: triangles cut out of the bottom edge by a mask. */
+/* A till receipt with a torn end. Each tooth is a quarter-circle wedge fanning up from
+   its own tip, which makes a symmetrical triangle twice as wide as it is tall. "round"
+   fits a whole number of teeth, so neither corner ends on a sliver. */
 .receipt {
-  --tooth: 0.7rem;
+  --tooth: 0.5rem;
   width: min(100%, 23rem);
   padding: 2rem 1.75rem 3rem;
   rotate: -3deg;
   background: linear-gradient(180deg, #fff 0 60%, #e9eef3 82%, #fff);
   mask:
     linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) + 0.5px) no-repeat,
-    linear-gradient(135deg, #000 50%, transparent 50%) bottom left / var(--tooth) var(--tooth) repeat-x;
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom left / calc(var(--tooth) * 2) var(--tooth)
+      round no-repeat;
 }
 /* The shadow sits outside the mask, or it would be cut off with the paper. */
 .next {
