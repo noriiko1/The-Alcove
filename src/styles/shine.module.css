@@ -1,0 +1,40 @@
+/* Light passing over chrome, once, when something is pointed at. Leaving resets it
+   without playing backwards, because only the hovered state has a duration. */
+.band {
+  position: relative;
+  overflow: hidden;
+}
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.5) 50%, transparent 70%);
+  translate: -100% 0;
+  pointer-events: none;
+}
+/* For headlines: the glint runs through the letters themselves. */
+.letters {
+  --glint: linear-gradient(105deg, currentColor 42%, var(--steel) 50%, currentColor 58%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .band:hover::after {
+    translate: 100% 0;
+    transition: translate 600ms ease-out;
+  }
+  .letters:hover {
+    background: var(--glint) 0 0 / 300% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glint 600ms ease-out;
+  }
+}
+@media (forced-colors: active) {
+  .letters:hover {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@keyframes glint {
+  from {
+    background-position: 100% 0;
+  }
+}

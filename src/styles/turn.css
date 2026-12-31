@@ -1,0 +1,53 @@
+/* Turning the page. The browser photographs the old page and the new one, and these
+   rules move the two pictures. Links opt in with React Router's viewTransition prop.
+   Going to a higher page number slides the new sheet in over the old one; going back
+   lifts the top sheet away again. usePageTurn in root.tsx sets data-turn. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* The bar and the phone dock stay put while the pages move beneath them. */
+::view-transition-old(bar),
+::view-transition-old(dock) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    /* Written out in full: the minifier reads a shorthand with no name as "none". */
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.25, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+  }
+  ::view-transition-old(root) {
+    animation-name: sheet-under;
+  }
+  ::view-transition-new(root) {
+    animation-name: sheet-over;
+  }
+  [data-turn="back"]::view-transition-old(root) {
+    z-index: 1;
+    animation-name: sheet-over;
+    animation-direction: reverse;
+    animation-timing-function: cubic-bezier(0.8, 0, 0.75, 0.3); /* the same curve, played backwards */
+  }
+  [data-turn="back"]::view-transition-new(root) {
+    animation-name: sheet-under;
+    animation-direction: reverse;
+    animation-timing-function: cubic-bezier(0.8, 0, 0.75, 0.3);
+  }
+}
+@keyframes sheet-over {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes sheet-under {
+  to {
+    translate: -14% 0;
+    filter: brightness(0.55);
+  }
+}

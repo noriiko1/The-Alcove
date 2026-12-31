@@ -1,3 +1,4 @@
+import { rename } from "node:fs/promises";
 import type { Config } from "@react-router/dev/config";
 import { isFeature, projects } from "./src/content/projects";
 
@@ -15,4 +16,6 @@ export default {
     "/contact",
     "/404",
   ],
+  // Vercel serves /404.html, with a real 404 status, for any address it cannot find.
+  buildEnd: () => rename("build/client/404/index.html", "build/client/404.html"),
 } satisfies Config;

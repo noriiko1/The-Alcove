@@ -10,7 +10,7 @@ const never = () => () => {};
 const useBeforePaint = typeof window === "undefined" ? () => {} : useLayoutEffect;
 
 /**
- * An ordinary <img> that appears as a cobalt halftone print and develops once, when it
+ * An ordinary <img> that appears as a blood-red halftone print and develops once, when it
  * scrolls into view. One rule decides every awkward case: never turn a picture somebody
  * has already seen back into dots. If the effect is late, or cannot run, it is skipped.
  */

@@ -1,7 +1,7 @@
 .kicker {
   width: fit-content;
   padding: 0.15rem 0.6rem;
-  background: var(--kicker, var(--cobalt));
+  background: var(--kicker, var(--blood));
   color: var(--kicker-text, #fff);
   font-size: 0.9375rem;
   font-weight: 700;

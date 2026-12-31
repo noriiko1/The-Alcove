@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { PageFooter } from "./PageFooter";
 import styles from "./Spread.module.css";
 
-type Tone = "black" | "ice" | "cobalt" | "metal" | "lime";
+type Tone = "black" | "ice" | "blood" | "metal" | "cobalt";
 
 /**
  * Two facing pages with a centre gutter. On phones they stack, left page first.

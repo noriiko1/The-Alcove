@@ -34,7 +34,7 @@ export function Portrait({ feature }: LayoutProps) {
       />
       <Spread
         page={feature.page + 2}
-        tones={["ice", "cobalt"]}
+        tones={["ice", "blood"]}
         left={
           <Stack>
             <Decision feature={feature} />

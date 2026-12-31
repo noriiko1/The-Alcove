@@ -5,13 +5,13 @@ import { site } from "../content/site";
 import styles from "./layouts.module.css";
 import { Decision, Intro, Kicker, type LayoutProps, LeadArt, MoreShots, NextUp, Problem, Result, Stack, Title } from "./parts";
 
-/** The cover story. Two sides squaring off: cobalt against black, then a quote straight across the fold. */
+/** The cover story. Two sides squaring off: blood against black, then a quote straight across the fold. */
 export function Versus({ feature }: LayoutProps) {
   return (
     <>
       <Spread
         page={feature.page}
-        tones={["cobalt", "black"]}
+        tones={["blood", "black"]}
         left={
           <div className={styles.corner}>
             <Kicker feature={feature} />
@@ -30,7 +30,7 @@ export function Versus({ feature }: LayoutProps) {
         page={feature.page + 2}
         tones={["ice", "ice"]}
         banner={{
-          tone: "lime",
+          tone: "cobalt",
           content: (
             <div className={styles.shout}>
               <PullQuote quote={feature.pullQuote} by={site.owner} />

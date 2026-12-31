@@ -5,16 +5,16 @@ import { interview } from "../content/profile";
 import { isFeature, pages, projects } from "../content/projects";
 import { site } from "../content/site";
 import { isTodo } from "../content/types";
+import { pageMeta } from "../seo";
 import styles from "./profile.module.css";
 
 export function meta() {
-  return [
-    { title: `Profile: ${site.owner} | ${site.title}` },
-    {
-      name: "description",
-      content: `A short Q&A with ${site.owner}, ${site.role}, and the skills behind each project.`,
-    },
-  ];
+  return pageMeta({
+    title: `Profile: ${site.owner} | ${site.title}`,
+    description: `A short Q&A with ${site.owner}, ${site.role}, and the skills behind each project.`,
+    path: "/profile",
+    card: "profile",
+  });
 }
 
 export default function Profile() {
@@ -22,7 +22,7 @@ export default function Profile() {
     <main id="main">
       <Spread
         page={pages.profile}
-        tones={["cobalt", "ice"]}
+        tones={["blood", "ice"]}
         left={
           <div className={styles.subject}>
             <p className={styles.kicker}>The profile</p>
@@ -45,7 +45,7 @@ export default function Profile() {
                 {projects.filter(isFeature).map((project) => (
                   <div key={project.slug}>
                     <dt>
-                      <Link to={`/features/${project.slug}`}>{project.title}</Link>
+                      <Link to={`/features/${project.slug}`} viewTransition>{project.title}</Link>
                     </dt>
                     <dd>
                       {isTodo(project.skills) ? <Fill value={project.skills} /> : project.skills.join(", ")}

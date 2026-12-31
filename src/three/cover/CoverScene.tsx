@@ -29,8 +29,8 @@ const sparkleVertex = `${noise}\n${crown}\n${glintVertex}`;
 const REST = { yaw: -0.24, pitch: 0.2 };
 
 const lights = () => ({
+  uBlood: { value: new Color("#cc0a18") },
   uCobalt: { value: new Color("#1238ff") },
-  uLime: { value: new Color("#c6ff00") },
 });
 
 function Niche() {

@@ -12,8 +12,8 @@ export function Sticker({ children }: { children: string }) {
   return (
     <span className={styles.sticker}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
-        <polygon points={burst} fill="var(--lime)" />
-        <circle cx="50" cy="50" r="38" fill="none" stroke="var(--black)" strokeWidth="0.8" />
+        <polygon points={burst} fill="var(--cobalt)" />
+        <circle cx="50" cy="50" r="38" fill="none" stroke="var(--ice)" strokeWidth="0.8" />
       </svg>
       <span>{children}</span>
     </span>

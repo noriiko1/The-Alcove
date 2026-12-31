@@ -1,7 +1,7 @@
-// The recess: matte walls lit by a cobalt strip hidden under the top lip and one
-// small lime lamp low on the right.
+// The recess: matte walls lit by a blood-red strip hidden under the top lip and one
+// small cobalt lamp low on the right.
+uniform vec3 uBlood;
 uniform vec3 uCobalt;
-uniform vec3 uLime;
 uniform vec4 uForm; // xyz = centre of the chrome form, w = its rough radius
 in vec3 vWorld;
 in vec3 vNormal;
@@ -20,11 +20,11 @@ void main() {
 
   // A strip light: treat its nearest point as a lamp.
   vec3 strip = vec3(clamp(p.x, -0.6, 0.6), 0.96, -0.3);
-  vec3 col = uCobalt * lamp(p, n, strip, 0.10) * 0.42;
+  vec3 col = uBlood * lamp(p, n, strip, 0.10) * 0.42;
   col *= smoothstep(-1.5, 0.9, p.y); // the lip shades the lower half
-  col += vec3(0.55, 0.66, 1.0) * lamp(p, n, strip, 0.03) * 0.035;  // hot core
-  col += vec3(0.30, 0.38, 0.60) * lamp(p, n, vec3(0.0, 0.3, 3.0), 1.0) * 0.05; // room light
-  col += uLime * lamp(p, n, vec3(0.70, -0.93, -0.55), 0.004) * 0.007;
+  col += vec3(1.0, 0.26, 0.20) * lamp(p, n, strip, 0.03) * 0.035;  // hot core
+  col += vec3(0.34, 0.09, 0.12) * lamp(p, n, vec3(0.0, 0.3, 3.0), 1.0) * 0.05; // room light
+  col += uCobalt * lamp(p, n, vec3(0.70, -0.93, -0.55), 0.004) * 0.007;
 
   // Soft shadow: how much of this spot's view does the form block? For a sphere
   // that is (radius / distance)^2, scaled by how directly we face it.

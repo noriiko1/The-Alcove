@@ -25,6 +25,14 @@ export function findFeature(slug: string): Entry<Feature> | undefined {
 const lastArticle = Math.max(...projects.filter(isFeature).map(({ page }) => page));
 export const pages = { contents: 2, profile: lastArticle + 4, contact: lastArticle + 6 };
 
+/** Where an address falls in the issue, so a page turn knows which way to go. */
+export function pageAt(pathname: string): number {
+  const [section = "", slug = ""] = pathname.split("/").filter(Boolean);
+  if (section === "features") return findFeature(slug)?.page ?? Infinity;
+  if (section in pages) return pages[section as keyof typeof pages];
+  return section ? Infinity : 0; // the cover is 0, a missing page is past the end
+}
+
 /** The article after this one, looping back to the first. */
 export function nextFeature(current: Entry<Feature>): Entry<Feature> {
   const features = projects.filter(isFeature);

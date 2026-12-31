@@ -12,8 +12,8 @@
 
 /* Versus: the title sits high, the introduction at the foot of the same page. */
 .corner {
-  --kicker: var(--lime);
-  --kicker-text: var(--black);
+  --kicker: var(--cobalt);
+  --kicker-text: var(--ice);
   flex: 1;
   display: grid;
   grid-template-rows: auto auto 1fr;
@@ -23,7 +23,7 @@
   align-self: end;
 }
 .shout {
-  --mark: var(--black);
+  --mark: var(--ice);
 }
 @media (min-width: 900px) {
   .shout figure {

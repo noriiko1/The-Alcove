@@ -5,13 +5,17 @@ import { Todo } from "../components/Fill";
 import { pages } from "../content/projects";
 import { site } from "../content/site";
 import { isTodo } from "../content/types";
+import { pageMeta } from "../seo";
+import shine from "../styles/shine.module.css";
 import styles from "./contact.module.css";
 
 export function meta() {
-  return [
-    { title: `Contact ${site.owner} | ${site.title}` },
-    { name: "description", content: `Email, GitHub and resume for ${site.owner}, ${site.role}.` },
-  ];
+  return pageMeta({
+    title: `Contact ${site.owner} | ${site.title}`,
+    description: `Email, GitHub and resume for ${site.owner}, ${site.role}.`,
+    path: "/contact",
+    card: "contact",
+  });
 }
 
 /** The back cover: an advert for a handheld that does one thing, reach Jason. */
@@ -39,12 +43,12 @@ export default function Contact() {
           </div>
           <ul className={styles.keys}>
             <li>
-              <a className={styles.main} href={`mailto:${site.email}`}>
+              <a className={`${styles.main} ${shine.band}`} href={`mailto:${site.email}`}>
                 Email
               </a>
             </li>
             <li>
-              <a href={site.github}>GitHub</a>
+              <a className={shine.band} href={site.github}>GitHub</a>
             </li>
             <li>
               {isTodo(resume) ? (
@@ -52,7 +56,7 @@ export default function Contact() {
                   Resume <Todo>{resume.todo}</Todo>
                 </span>
               ) : "href" in resume ? (
-                <a href={resume.href}>Resume</a>
+                <a className={shine.band} href={resume.href}>Resume</a>
               ) : (
                 <span>Resume: {resume.unavailable}</span>
               )}

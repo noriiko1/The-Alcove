@@ -104,7 +104,7 @@ export function NextUp({ feature }: LayoutProps) {
   const next = nextFeature(feature);
   return (
     <p className={styles.next}>
-      Next: <Link to={`/features/${next.slug}`}>{next.title}</Link>, page {next.page}
+      Next: <Link to={`/features/${next.slug}`} viewTransition>{next.title}</Link>, page {next.page}
     </p>
   );
 }

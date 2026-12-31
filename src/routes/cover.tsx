@@ -7,16 +7,17 @@ import { Sticker } from "../components/Sticker";
 import { isFeature, projects } from "../content/projects";
 import { site } from "../content/site";
 import { CoverArt } from "../three/cover/CoverArt";
+import { pageMeta } from "../seo";
+import shine from "../styles/shine.module.css";
 import styles from "./cover.module.css";
 
 export function meta() {
-  return [
-    { title: `${site.owner}, ${site.role} | ${site.title}` },
-    {
-      name: "description",
-      content: `The portfolio of ${site.owner}, ${site.role}, laid out as a tech magazine.`,
-    },
-  ];
+  return pageMeta({
+    title: `${site.owner}, ${site.role} | ${site.title}`,
+    description: `The portfolio of ${site.owner}, ${site.role}, laid out as a tech magazine.`,
+    path: "/",
+    card: "cover",
+  });
 }
 
 export default function Cover() {
@@ -37,7 +38,7 @@ export default function Cover() {
           <p className={styles.actions}>
             <FillLink label="Resume" link={site.resume} />
             <a href={site.github}>GitHub</a>
-            <Link to="/contact">Contact</Link>
+            <Link to="/contact" viewTransition>Contact</Link>
           </p>
         </section>
 
@@ -52,7 +53,7 @@ export default function Cover() {
             {lead.status === "in-progress" && <Sticker>In progress</Sticker>}
             <p className={styles.kicker}>Cover story</p>
             <h2>
-              <Link to={`/features/${lead.slug}`}>{lead.title}</Link>
+              <Link className={shine.letters} to={`/features/${lead.slug}`} viewTransition>{lead.title}</Link>
             </h2>
             <p>
               <Fill value={lead.coverLine} />
@@ -64,7 +65,7 @@ export default function Cover() {
           {features.map((project) => (
             <article key={project.slug}>
               <h2>
-                <Link to={`/features/${project.slug}`}>{project.title}</Link>
+                <Link className={shine.letters} to={`/features/${project.slug}`} viewTransition>{project.title}</Link>
               </h2>
               <p>
                 <Fill value={project.coverLine} />

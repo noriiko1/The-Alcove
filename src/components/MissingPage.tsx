@@ -21,14 +21,14 @@ export function MissingPage() {
         <p className={styles.lede}>Somebody tore it out, or the link was wrong. The rest of the issue is here:</p>
         <ul>
           <li>
-            <Link to="/">Cover</Link>
+            <Link to="/" viewTransition>Cover</Link>
           </li>
           <li>
-            <Link to="/contents">Contents</Link>
+            <Link to="/contents" viewTransition>Contents</Link>
           </li>
           {projects.filter(isFeature).map(({ slug, title }) => (
             <li key={slug}>
-              <Link to={`/features/${slug}`}>{title}</Link>
+              <Link to={`/features/${slug}`} viewTransition>{title}</Link>
             </li>
           ))}
         </ul>

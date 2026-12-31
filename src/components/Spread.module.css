@@ -23,25 +23,28 @@
 }
 .black {
   --fold: rgb(201 209 218 / 0.2); /* dark paper catches light at the fold */
+  --mark: var(--cobalt-lit);
   background: var(--black);
   color: var(--ice);
 }
 .ice {
   --fold: rgb(11 14 20 / 0.24);
-  --link: var(--cobalt);
+  --link: var(--blood);
   background: var(--ice);
 }
-.cobalt {
-  --fold: rgb(5 8 31 / 0.5);
-  background: var(--cobalt);
+.blood {
+  --fold: rgb(24 3 7 / 0.5);
+  --mark: var(--ice); /* cobalt on red shimmers at this size */
+  background: var(--blood);
   color: #fff;
 }
 .metal {
   --fold: rgb(11 14 20 / 0.34);
   background: var(--metal);
 }
-.lime {
-  background: var(--lime);
+.cobalt {
+  background: var(--cobalt);
+  color: var(--ice);
 }
 /* The fold: each page darkens as it curves into the binding. */
 .page::after {

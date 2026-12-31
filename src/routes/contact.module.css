@@ -4,7 +4,7 @@
   /* Halftone sunburst: dots under a radial fade, as on a cheap two-colour ad. */
   background:
     radial-gradient(60rem 44rem at 72% 48%, transparent 20%, var(--black) 78%),
-    radial-gradient(circle, var(--cobalt) 40%, transparent 44%) 0 0 / 9px 9px,
+    radial-gradient(circle, var(--blood-lit) 40%, transparent 44%) 0 0 / 9px 9px,
     var(--black);
 }
 .sheet {
@@ -75,7 +75,8 @@
   border-radius: 1.4rem;
   background:
     repeating-linear-gradient(0deg, rgb(11 14 20 / 0.06) 0 1px, transparent 1px 3px),
-    var(--lime);
+    var(--cobalt);
+  color: var(--ice);
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.8),
     inset 0 0.4rem 0.6rem rgb(11 14 20 / 0.35);
@@ -127,7 +128,7 @@
 }
 .keys a.main {
   min-height: 4rem;
-  background: linear-gradient(180deg, #3d5cff, var(--cobalt) 45%, #0a23b8);
+  background: linear-gradient(180deg, #cc2230, var(--blood) 45%, #6b0710);
   color: #fff;
   font-size: 1.25rem;
 }
@@ -162,7 +163,7 @@
   .back {
     background:
       radial-gradient(30rem 32rem at 50% 58%, transparent 20%, var(--black) 85%),
-      radial-gradient(circle, var(--cobalt) 40%, transparent 44%) 0 0 / 8px 8px,
+      radial-gradient(circle, var(--blood-lit) 40%, transparent 44%) 0 0 / 8px 8px,
       var(--black);
   }
   .device {

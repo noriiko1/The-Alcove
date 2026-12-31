@@ -52,13 +52,13 @@
   position: relative;
   isolation: isolate;
 }
-/* Cobalt halftone spilling out from behind the alcove, like a cheap spot colour. */
+/* Blood-red halftone spilling out from behind the alcove, like a cheap spot colour. */
 .art::before {
   content: "";
   position: absolute;
   inset: 12% -8%;
   z-index: -1;
-  background: radial-gradient(circle, var(--cobalt) 32%, transparent 36%) 0 0 / 7px 7px;
+  background: radial-gradient(circle, var(--blood) 32%, transparent 36%) 0 0 / 7px 7px;
   mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
 /* Printer's crosshairs, in the four gaps the round corners leave. */
@@ -85,7 +85,7 @@
 .kicker {
   width: fit-content;
   padding: 0.1rem 0.5rem;
-  background: var(--cobalt);
+  background: var(--blood);
   color: #fff;
   font-size: 0.9375rem;
   font-weight: 700;

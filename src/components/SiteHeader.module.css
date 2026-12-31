@@ -1,4 +1,9 @@
 .header {
+  /* In front of the page: the cover logotype's tall text box reaches up over the
+     bar and would otherwise swallow clicks on the lower half of these links. */
+  position: relative;
+  z-index: 10;
+  view-transition-name: bar; /* holds still during page turns, see turn.css */
   background: var(--black);
   color: var(--ice);
 }
@@ -27,22 +32,27 @@
   padding-inline: 0.875rem;
   text-decoration: none;
 }
-.nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+/* The whole box lights up, because the whole box is the link. */
+@media (hover: hover) {
+  .nav a:hover {
+    background: var(--graphite);
+  }
+  .nav .primary:hover {
+    background: color-mix(in srgb, var(--cobalt) 78%, black);
+  }
 }
 .nav a:focus-visible {
-  outline-color: var(--lime);
+  outline-color: var(--ice);
   outline-offset: -4px;
   box-shadow: none;
 }
 .nav .brand {
-  padding-inline: 0;
+  margin-inline: -0.875rem; /* the box is padded, the name still sits on the margin */
   font-family: var(--display);
   font-size: 0.8125rem;
 }
 .nav a[aria-current="page"]:not(.brand) {
-  box-shadow: inset 0 -3px 0 var(--lime);
+  box-shadow: inset 0 -3px 0 var(--cobalt-lit);
 }
 .actions {
   margin-left: auto;
@@ -54,8 +64,11 @@
   font-size: 0.8125rem;
 }
 .nav .primary {
-  background: var(--lime);
-  color: var(--black);
+  background: var(--cobalt);
+  color: var(--ice);
+}
+.nav .primary[aria-current="page"]:not(.brand) {
+  box-shadow: inset 0 -3px 0 var(--ice);
 }
 
 @media (max-width: 767px) {
@@ -66,6 +79,7 @@
     margin-right: -0.875rem;
   }
   .actions {
+    view-transition-name: dock;
     position: fixed;
     inset: auto 0 0;
     z-index: 10;

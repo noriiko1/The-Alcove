@@ -3,13 +3,15 @@
   --silver: #c9d1da;
   --ice: #f4f7fa;
   --black: #0b0e14;
-  --cobalt: #1238ff; /* as text: on ice only (4.49:1 on silver, 2.8:1 on black) */
-  --lime: #c6ff00; /* fill, or on dark. Never text on a light ground */
+  --blood: #9c0c17; /* the main colour: big fills, links and printed dots */
+  --blood-lit: #d61c2a; /* the same red where it has to show up on black */
+  --cobalt: #1238ff; /* the accent: a fill, with ice text on it */
+  --cobalt-lit: #4d69ff; /* the same blue for large figures and lines on black (4.3:1) */
 
   /* Shades machined from the palette */
   --steel: #8d99a8; /* lines and bevels, not text */
   --graphite: #38424f; /* secondary text on light */
-  --night: #05081f; /* the inside of an alcove */
+  --night: #180307; /* the inside of an alcove */
 
   /* Chrome lettering. Dark chrome sits on silver or ice, light chrome on black.
      The abrupt step near the middle is the reflected horizon. */
@@ -19,8 +21,8 @@
     #2a3442 26%,
     #566375 47%,
     #05070b 50%,
-    #0e1a4a 74%,
-    #1c3ad6 100%
+    #3d070d 74%,
+    #b5121f 100%
   );
   --chrome-light: linear-gradient(
     180deg,

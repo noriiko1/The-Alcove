@@ -3,13 +3,17 @@ import { Fill } from "../components/Fill";
 import { Spread } from "../components/Spread";
 import { isFeature, pages, projects } from "../content/projects";
 import { site } from "../content/site";
+import { pageMeta } from "../seo";
+import shine from "../styles/shine.module.css";
 import styles from "./contents.module.css";
 
 export function meta() {
-  return [
-    { title: `Contents | ${site.title}` },
-    { name: "description", content: `Every project by ${site.owner} in this issue, with what is coming next.` },
-  ];
+  return pageMeta({
+    title: `Contents | ${site.title}`,
+    description: `Every project by ${site.owner} in this issue, with what is coming next.`,
+    path: "/contents",
+    card: "contents",
+  });
 }
 
 const folio = (page: number) => String(page).padStart(2, "0");
@@ -30,7 +34,7 @@ export default function Contents() {
                   <span className={styles.number}>{folio(project.page)}</span>
                   <div>
                     <h2>
-                      <Link to={`/features/${project.slug}`}>{project.title}</Link>
+                      <Link className={shine.letters} to={`/features/${project.slug}`} viewTransition>{project.title}</Link>
                     </h2>
                     <p>
                       <Fill value={project.coverLine} />
@@ -47,11 +51,11 @@ export default function Contents() {
             <ul className={styles.regulars}>
               <li>
                 <span className={styles.number}>{folio(pages.profile)}</span>
-                <Link to="/profile">Profile: {site.owner}</Link>
+                <Link to="/profile" viewTransition>Profile: {site.owner}</Link>
               </li>
               <li>
                 <span className={styles.number}>{folio(pages.contact)}</span>
-                <Link to="/contact">Contact</Link>
+                <Link to="/contact" viewTransition>Contact</Link>
               </li>
             </ul>
           </>

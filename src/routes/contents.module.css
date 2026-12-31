@@ -22,7 +22,7 @@
   letter-spacing: -0.04em;
 }
 .list li[data-lead="true"] .number {
-  color: var(--lime);
+  color: var(--cobalt-lit);
 }
 .list h2 {
   font: 400 clamp(1.125rem, 4cqi, 1.625rem) / 1.2 var(--display);
@@ -35,8 +35,8 @@
   width: fit-content;
   margin-top: 0.6rem;
   padding: 0.1rem 0.5rem;
-  background: var(--lime);
-  color: var(--black);
+  background: var(--cobalt);
+  color: var(--ice);
   font-size: 0.9375rem;
   font-weight: 700;
 }

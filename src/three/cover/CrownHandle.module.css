@@ -11,7 +11,7 @@
   cursor: grabbing;
 }
 .handle:focus-visible {
-  outline-color: var(--lime);
+  outline-color: var(--ice);
   outline-offset: -0.75rem;
   box-shadow: none;
 }

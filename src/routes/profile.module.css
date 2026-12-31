@@ -8,8 +8,8 @@
 .kicker {
   width: fit-content;
   padding: 0.15rem 0.6rem;
-  background: var(--lime);
-  color: var(--black);
+  background: var(--cobalt);
+  color: var(--ice);
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.4;

@@ -1,0 +1,62 @@
+/* Exactly the size of a link preview, laid over everything else on the page. */
+.card {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 100;
+  display: grid;
+  grid-template: 1fr auto / 1fr 25rem;
+  gap: 1.5rem 3rem;
+  width: 1200px;
+  height: 630px;
+  padding: 3.25rem 3.5rem 2.25rem;
+}
+.metal {
+  background: var(--metal);
+}
+.black {
+  background: var(--black);
+  color: var(--ice);
+}
+.blood {
+  background: var(--blood);
+  color: var(--ice);
+}
+.words {
+  align-self: center;
+}
+.words h1 {
+  font: 400 min(calc(40rem / (var(--longest) * 0.8)), 6.25rem) / 1.08 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.metal h1 {
+  background: var(--chrome-dark) 0 0 / 100% 1.08em;
+}
+.black h1 {
+  background: var(--chrome-light) 0 0 / 100% 1.08em;
+}
+.metal h1,
+.black h1 {
+  padding-bottom: 0.16em;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.words p {
+  margin-top: 1rem;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.art {
+  align-self: center;
+}
+.foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 2px solid currentColor;
+  font-size: 1.5rem;
+  font-weight: 600;
+}

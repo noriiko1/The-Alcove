@@ -9,7 +9,7 @@
     inset 2px 2px 3px rgb(255 255 255 / 0.6),
     inset -1px -1px 0 rgb(11 14 20 / 0.55),
     inset -2px -2px 3px rgb(11 14 20 / 0.25),
-    0 0.5rem 1.25rem rgb(5 8 31 / 0.45);
+    0 0.5rem 1.25rem rgb(24 3 7 / 0.45);
 }
 .plate h2 {
   font: 400 1.125rem/1.25 var(--display);

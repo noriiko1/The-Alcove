@@ -11,6 +11,7 @@
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc",
     "lint": "oxlint --deny-warnings",
+    "social": "node scripts/social.mjs",
     "check": "npm run typecheck && npm run lint && npm run build"
   },
   "dependencies": {

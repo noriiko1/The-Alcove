@@ -5,7 +5,7 @@
   min-height: calc(100svh - var(--header));
   margin-inline: auto;
   background:
-    radial-gradient(circle, var(--cobalt) 28%, transparent 32%) 0 0 / 9px 9px,
+    radial-gradient(circle, var(--blood-lit) 28%, transparent 32%) 0 0 / 9px 9px,
     var(--black);
 }
 .page {
@@ -40,7 +40,7 @@
 .page li a {
   display: block;
   padding-block: 0.6rem;
-  color: var(--cobalt);
+  color: var(--blood);
   text-underline-offset: 0.25em;
 }
 .gone svg {

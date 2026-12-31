@@ -2,7 +2,7 @@
 
 The developer portfolio of Jason Dinh, designed as one issue of a tech magazine from around 2001. The cover introduces Jason, and each project is a feature article.
 
-**Status:** in progress. Phases 0 to 4 are built. Phase 5 is next.
+**Status:** all five phases are built. The remaining work is content: see [Content still needed](#content-still-needed).
 
 | Phase | What it covers | Status |
 |---|---|---|
@@ -10,8 +10,8 @@ The developer portfolio of Jason Dinh, designed as one issue of a tech magazine 
 | 1. Look | Project setup, cover, first article spread, chrome prototypes | Done |
 | 2. Article system | Full article layout from reusable components | Done |
 | 3. Remaining pages | Other two articles, contents, profile, contact, 404, chrome crown | Done |
-| 4. 3D polish | Halftone image effect, crown finishing, fallback tests | Built, in review |
-| 5. Finish | Motion, accessibility, performance, link previews, deployment | Not started |
+| 4. 3D polish | Halftone image effect, crown finishing, fallback tests | Done |
+| 5. Finish | Page turns, accessibility, performance, link previews, Vercel setup | Built, in review |
 
 ## Run it
 
@@ -21,6 +21,7 @@ Requires Node 22.22 or newer. The version used here is in `.nvmrc`.
 npm install
 npm run dev      # http://localhost:5173
 npm run check    # type check, lint and production build
+npm run social   # remake the link preview pictures (needs macOS and Chrome)
 ```
 
 ## Built with
@@ -107,7 +108,7 @@ Lighthouse ran against a local production build, and scores vary between runs. T
 ## Phase 4: 3D polish
 
 **Halftone effect**
-- An article's main screenshot starts as a cobalt halftone print and develops into the sharp image once, in 0.7 seconds, when it scrolls into view.
+- An article's main screenshot starts as a blood-red halftone print and develops into the sharp image once, in 0.7 seconds, when it scrolls into view.
 - It is plain WebGL in a file of about 2 KB, so articles never load Three.js.
 - One rule covers the awkward cases: a picture someone has already seen never turns back into dots. If the effect is late or unavailable, the normal image shows.
 - No article has a screenshot yet, so `npm run dev` includes a preview at `/dev/halftone`. It is not part of the built site.
@@ -131,14 +132,51 @@ Lighthouse ran against a local production build, and scores vary between runs. T
 
 Lighthouse mobile scored the cover 94 for performance and 100 for accessibility.
 
-## Still to come
+**Color:** after this phase the palette changed. Blood red replaced blue as the main color, blue became the accent, and the original lime was dropped.
 
-- **Phase 5:** page transitions, a final accessibility and performance pass, social previews and Vercel setup.
+## Phase 5: Finish
 
-**Content still needed**
-- Resume PDF and final domain
-- Article text, pull quotes and screenshots for all three projects
-- Profile answers
+**Page turns**
+- Going to a later page slides it in over the old one, and going back lifts it away again. It takes 0.32 seconds, and the header stays still.
+- This uses the browser's View Transitions API and CSS (`src/styles/turn.css`), so no animation library is needed. Browsers without it switch pages instantly, as does the reduced motion setting.
+- Keyboard focus moves to the new page, so screen readers announce it.
+
+**Hover shine:** light passes once over the main buttons and the project headlines.
+
+**Link previews**
+- Each page has its own title, description and 1200 x 630 picture in the served HTML.
+- `npm run social` makes the pictures by photographing a development-only page in Chrome. Run it after adding a project or changing a title. A project without a picture uses the cover's.
+- The site's address comes from Vercel at build time, so it also follows a custom domain.
+
+**Fixed along the way**
+- Unknown article addresses showed an error message instead of the missing page.
+- `robots.txt` was missing.
+
+**Checks at the end of Phase 5**
+
+| Check | Result |
+|---|---|
+| Type check, lint, build | Pass |
+| 8 pages at 375, 768, 1280 and 1536px | No horizontal overflow |
+| Lighthouse mobile performance | Cover 95 with 3D on, contents 97, NBA article 100, profile 100 |
+| Lighthouse accessibility, best practices and SEO, 7 pages | 100 |
+| Keyboard | Every link can be reached and shows its focus |
+| Crown and halftone fallback tests from Phase 4 | Pass |
+
+Not tested yet: a physical phone, Safari, Firefox, and a real Vercel deployment.
+
+## Deploy to Vercel
+
+1. Push the repository to GitHub and import it at vercel.com. `vercel.json` holds the settings, so nothing needs choosing.
+2. In the project's environment variable settings, check that access to System Environment Variables is on. Link previews need it to know the site's address.
+3. Deploy, then paste a page's address into a chat to check its preview.
+
+## Content still needed
+
+- Resume PDF
+- Article text, pull quotes and screenshots for all three projects. Use compressed WebP for screenshots.
+- Four profile answers
+- Once real screenshots exist, delete the halftone preview: `src/dev/halftone.tsx` and its line in `src/routes.ts`.
 
 ## Where things live
 
@@ -149,8 +187,10 @@ src/
   layouts/      the three article designs and the parts they share
   content/      site details, data types and one file per project
   three/        everything WebGL, including the .glsl shaders
-  styles/       design tokens, fonts and base styles
-  assets/       fonts and the cover's still image
+  styles/       design tokens, fonts, base styles, page turns and hover shine
+  assets/       fonts, the cover's still image and link preview pictures
+  dev/          pages that exist only in `npm run dev`
+  seo.ts        titles, descriptions and link previews
 ```
 
 ### Add a project
