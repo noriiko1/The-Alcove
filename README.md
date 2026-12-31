@@ -80,7 +80,7 @@ Lighthouse ran against a local production build, and scores vary between runs. T
 ## Phase 3: Remaining pages
 
 **Pages**
-- **NBA Simulator** is the cover story. The LoL Build Calculator was dropped, and an empty "Project to come" article holds the third slot. The planned Spotify app was dropped too, so the "Next issue" teaser is also an open slot.
+- **NBA Simulator** is the cover story. The LoL Build Calculator was dropped. Its slot stayed empty until **Movie Ticket Booking Webapp** took it after Phase 5. The planned Spotify app was dropped too, so the "Next issue" teaser is also an open slot.
 - **NBA Simulator** and **Customizable Whiteboard** now have their own layouts. All three layouts share the same parts, in `src/layouts/`, and each project file names the one it uses.
 - **Contents** has large page numbers and a torn receipt announcing the next issue.
 - **Profile** is a short Q&A, with skills listed under the projects that used them.
@@ -111,7 +111,7 @@ Lighthouse ran against a local production build, and scores vary between runs. T
 - An article's main screenshot starts as a blood-red halftone print and develops into the sharp image once, in 0.7 seconds, when it scrolls into view.
 - It is plain WebGL in a file of about 2 KB, so articles never load Three.js.
 - One rule covers the awkward cases: a picture someone has already seen never turns back into dots. If the effect is late or unavailable, the normal image shows.
-- No article has a screenshot yet, so `npm run dev` includes a preview at `/dev/halftone`. It is not part of the built site.
+- Movie Ticket Booking Webapp is the first article with a real screenshot, so it is the place to see the effect: open it from the contents page.
 
 **Crown**
 - Each spike tip has a glint that flashes as it turns toward the light.
@@ -173,10 +173,8 @@ Not tested yet: a physical phone, Safari, Firefox, and a real Vercel deployment.
 
 ## Content still needed
 
-- Resume PDF
 - Article text, pull quotes and screenshots for all three projects. Use compressed WebP for screenshots.
 - Four profile answers
-- Once real screenshots exist, delete the halftone preview: `src/dev/halftone.tsx` and its line in `src/routes.ts`.
 
 ## Where things live
 
